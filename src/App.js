@@ -75,9 +75,13 @@ const moves = history.map((squares, move) => {
     description= 'Go to game start';
   }
   return (
-    <li key={move}>
-      <button onClick={() => jumpTo(move)}>{description}</button>
-    </li>
+      <li key={move}>
+                {move === currentMove ? (
+                    <b>You are at move #{currentMove}</b> // Highlight current move
+                ) : (
+                    <button onClick={() => jumpTo(move)}>{description}</button>
+                )}
+            </li>
   );
 });
 
